@@ -17,13 +17,11 @@ variable "tags" {
 variable "aws_region" {
   description = "AWS region where resources will be provisioned"
   type        = string
-  default     = "eu-central-1"
 }
 
 variable "availability_zones" {
   description = "List of availability zones for high availability"
   type        = list(string)
-  default     = ["eu-central-1a", "eu-central-1b"]
 }
 
 variable "instance_type" {
