@@ -13,8 +13,7 @@ provider "aws" {
   region = "eu-central-1"
 
   assume_role {
-    role_arn     = "arn:aws:iam::123456789012:role/TerraformProdRole"
-    session_name = "terraform-prod-session"
+    role_arn     = "arn:aws:iam::123456789012:role/TerraformTestRole"
   }
 
   default_tags {

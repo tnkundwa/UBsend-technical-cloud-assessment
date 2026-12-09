@@ -14,7 +14,6 @@ provider "aws" {
 
   assume_role {
     role_arn     = "arn:aws:iam::123456789012:role/TerraformProdRole"
-    session_name = "terraform-prod-session"
   }
 
   default_tags {

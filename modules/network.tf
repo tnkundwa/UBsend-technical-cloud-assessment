@@ -89,7 +89,6 @@ resource "aws_route_table_association" "private_assoc" {
   route_table_id = aws_route_table.private_rt.id
 }
 
-# 1. Application Load Balancer
 resource "aws_lb" "app_alb" {
   name               = "my-app-alb"
   internal           = false
@@ -100,7 +99,6 @@ resource "aws_lb" "app_alb" {
   enable_deletion_protection = false
 }
 
-# 2. Target Group
 resource "aws_lb_target_group" "app_tg" {
   name     = "my-app-tg"
   port     = 80
@@ -116,14 +114,12 @@ resource "aws_lb_target_group" "app_tg" {
   }
 }
 
-# 3. Target Attachment
 resource "aws_lb_target_group_attachment" "app_instance" {
   target_group_arn = aws_lb_target_group.app_tg.arn
   target_id        = aws_instance.web.id
   port             = 80
 }
 
-# 4. Listener
 resource "aws_lb_listener" "http" {
   load_balancer_arn = aws_lb.app_alb.arn
   port              = 80
@@ -143,7 +139,5 @@ resource "aws_nat_gateway" "example" {
     Name = "gw NAT"
   }
 
-  # To ensure proper ordering, it is recommended to add an explicit dependency
-  # on the Internet Gateway for the VPC.
   depends_on = [aws_internet_gateway.example]
 }

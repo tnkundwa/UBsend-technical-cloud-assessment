@@ -1,5 +1,5 @@
 environment     = "prod"
-aws_region      = "eu-central-1" # Or your primary production region
+aws_region      = "eu-central-1"
 
 
 vpc_cidr             = "10.10.0.0/16"
